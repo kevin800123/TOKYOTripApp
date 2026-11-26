@@ -1,6 +1,6 @@
 // 預設行程資料。改內容後把 seedVersion +1，沒手動編輯過的手機會自動換成新版。
 const TRIP = {
-    seedVersion: 15,
+    seedVersion: 16,
     checkedOn: '2026/11/21',
     start: '2027-02-07',
     end: '2027-02-13',
@@ -27,21 +27,21 @@ const TRIP = {
         {
             id: 1, iso: '2027-02-07', date: '2/7', dow: '日',
             station: '成田', kana: 'なりた', roman: 'Narita', theme: '晚上抵達，直接到上野休息',
-            place: 'narita', stay: 'NOHGA HOTEL 上野',
+            place: 'narita', stay: 'サンルートステラ上野',
             items: [
                 { time: '19:35', category: '交通', spot: 'narita_t2', name: '抵達成田機場第 2 航廈', location: '成田国際空港 第2ターミナル', tags: ['虎航', '確定時間'], fixed: true,
                   notes: '入境、領行李約 1 小時。\nVisit Japan Web 的 QR Code 先截圖，機場訊號不一定好。' },
                 { time: '20:45', category: '交通', name: 'Skyliner 到京成上野', location: '京成上野駅', transit: '約 45 分', task: 'skyliner',
                   notes: '在成田第 2・3 航廈站上車。\n查到的末班資料從 22:30 到 23:00 都有，飛機延誤時先看京成官網。' },
-                { time: '21:45', category: '住宿', spot: '', name: 'NOHGA HOTEL 上野入住', location: 'NOHGA HOTEL UENO TOKYO', task: 'hotel-ueno',
-                  notes: '從京成上野站步行約 10 分，行李多可以搭計程車。\n如果沒訂到，備案是 Hotel Resol 上野，訂好後點「編輯」改名稱和地圖關鍵字。' },
+                { time: '21:45', category: '住宿', spot: '', name: 'サンルートステラ上野入住', location: 'ホテルサンルートステラ上野', task: 'hotel-stellar', url: 'https://maps.app.goo.gl/AuuKvid7t5YXaKa98', urlLabel: 'Google 地圖看照片和評論',
+                  notes: '在 JR 上野站淺草口旁邊，從京成上野站走路約 8 分鐘。\n入住 14:00 起，晚到沒關係，訂房時可以備註預計 22:00 抵達。' },
                 { time: '22:15', category: '飲食', spot: 'ramen', name: '宵夜：上野拉麵或超商', location: '上野 ラーメン', notes: '明天 09:30 才出門，可以睡飽。' },
             ],
         },
         {
             id: 2, iso: '2027-02-08', date: '2/8', dow: '一',
             station: '下北澤', kana: 'しもきたざわ', roman: 'Shimokitazawa', theme: '古著巷弄、抹茶甜點，傍晚惠比壽看夜景',
-            place: 'tokyo', stay: 'NOHGA HOTEL 上野',
+            place: 'tokyo', stay: 'サンルートステラ上野',
             items: [
                 { time: '10:30', category: '交通', name: '上野到下北澤', location: '下北沢駅', transit: '約 45 分' },
                 { time: '11:30', category: '飲食', spot: 'soup_curry', name: '午餐：下北澤湯咖哩', location: '下北沢 スープカレー' },
@@ -54,8 +54,8 @@ const TRIP = {
                 { time: '17:15', category: '景點', spot: 'ebisu', name: '惠比壽花園廣場 38 樓夜景', location: '恵比寿ガーデンプレイスタワー', tags: ['免費'],
                   notes: '從代官山走路約 15 分鐘。38 樓的 SKY LOUNGE 免費，查到的開放時間是 11:00 到 23:30。\n2 月的日落大約 17:20，剛好看天色變暗。' },
                 { time: '18:30', category: '飲食', spot: 'izakaya', name: '晚餐：惠比壽平價居酒屋', location: '恵比寿横丁', notes: '惠比壽橫丁一帶小店很多，週一有些店會休，到現場看哪家有開。' },
-                { time: '20:30', category: '交通', name: '回 NOHGA HOTEL', location: 'NOHGA HOTEL UENO TOKYO', transit: '約 25 分', url: 'https://nohgahotel.com/ueno/', urlLabel: 'NOHGA 官網看飯店照片',
-                  notes: '明天 09:45 退房，晚上就去湯澤，睡前先把滑雪小包整理好。' },
+                { time: '20:30', category: '交通', name: '回サンルートステラ上野', location: 'ホテルサンルートステラ上野', transit: '約 25 分', url: 'https://maps.app.goo.gl/AuuKvid7t5YXaKa98', urlLabel: 'Google 地圖看照片和評論',
+                  notes: '明天 09:30 退房，晚上就去湯澤。睡前把大行李和滑雪小包分開整理好。' },
             ],
         },
         {
@@ -63,8 +63,8 @@ const TRIP = {
             station: '谷中', kana: 'やなか', roman: 'Yanaka', theme: '下町散步賞梅，傍晚搭新幹線到湯澤',
             place: 'tokyo', stay: 'エンゼルリゾート湯沢',
             items: [
-                { time: '09:45', category: '住宿', spot: '', name: 'NOHGA HOTEL 退房，寄放行李', location: 'NOHGA HOTEL UENO TOKYO', url: 'https://nohgahotel.com/ueno/', urlLabel: 'NOHGA 官網看飯店照片',
-                  notes: '大行李寄放到 2/11，傍晚回來拿滑雪小包。只帶兩天份的東西去湯澤。' },
+                { time: '09:30', category: '住宿', spot: '', name: '退房，行李寄放 NOHGA HOTEL', location: 'NOHGA HOTEL UENO TOKYO', url: 'https://nohgahotel.com/ueno/', urlLabel: 'NOHGA 官網看飯店照片',
+                  notes: 'サンルートステラ上野退房後，拖行李走到 NOHGA 約 10 分鐘。大行李寄放到 2/11 入住，滑雪小包傍晚回來拿。\n要先問 NOHGA 能不能在入住前兩天收行李；不行的話用上野站的大型投幣置物櫃。' },
                 { time: '10:00', category: '交通', name: '上野到日暮里', location: '日暮里駅', transit: '約 5 分', notes: '今天是平日，人比假日少，逛起來比較舒服。' },
                 { time: '10:15', category: '景點', spot: 'yanaka', name: '谷中靈園、夕陽階梯', location: '夕やけだんだん', tags: ['免費'], notes: '從日暮里站走路就到，適合慢慢逛老街和寺廟。' },
                 { time: '11:30', category: '飲食', spot: 'yanaka', name: '午餐：谷中銀座小吃', location: '谷中銀座商店街', notes: '商店街約 60 家店，各家休息日不同。可以邊走邊吃，省一餐的錢。' },
@@ -174,8 +174,10 @@ const TRIP = {
           detail: '大人 2 日入場券每張 ¥8,800，從第一天 08:00 用到第二天 17:00，今季票價和去年一樣。官網連到 asoview 可以先買，現場也買得到。' },
         { id: 'iwappara-rental', title: '預約岩原雪具租借', due: '2027-01-31', url: 'https://iwa-ppara.com/rental/', urlLabel: '岩原官網租借',
           detail: '大人全套（雪衣褲、雪板、雪鞋、雪杖）2 天每人 ¥13,000，可以在官網先填申請，現場比較快。2/10 09:30 就要上課，一定要先申請。手套、雪鏡、毛帽不出租，現場買每樣 ¥2,980 起。' },
-        { id: 'hotel-ueno', title: '訂 NOHGA HOTEL 上野 2/7-9、2/11-13', due: '2026-12-15', url: 'https://nohgahotel.com/ueno/', urlLabel: 'NOHGA 官網看飯店照片',
-          detail: 'Google 約 4.5 星，設計旅館，和在地工藝職人合作。查到兩人一晚 ¥19,845 起。分兩段訂，並先問大行李能不能從 2/9 寄放到 2/11。備案：Hotel Resol 上野（Google 約 4.4，兩人約 ¥15,000 起）。' },
+        { id: 'hotel-stellar', title: '訂サンルートステラ上野 2/7-9 兩晚', due: '2026-12-15', url: 'https://maps.app.goo.gl/AuuKvid7t5YXaKa98', urlLabel: 'Google 地圖看照片和評論',
+          detail: '日文名「ホテルサンルート“ステラ”上野」，JR 上野站淺草口走路約 2 分鐘，95 間房，近年翻新過。Kayak 8.3 分（約 2,192 則）。入住 14:00、退房 11:00，有行李寄放。2/7 預計 21:45 才到，訂房時備註晚到。' },
+        { id: 'hotel-ueno', title: '訂 NOHGA HOTEL 上野 2/11-13', due: '2026-12-15', url: 'https://nohgahotel.com/ueno/', urlLabel: 'NOHGA 官網看飯店照片',
+          detail: 'Google 約 4.5 星，設計旅館，和在地工藝職人合作。查到兩人一晚 ¥19,845 起。訂的時候先問大行李能不能從 2/9 寄放到 2/11 入住。備案：Hotel Resol 上野（Google 約 4.4，兩人約 ¥15,000 起）。' },
         { id: 'musashino', title: '預約三得利武藏野啤酒廠 2/12', due: '2027-01-15', url: 'https://www.suntory.co.jp/factory/musashino/', urlLabel: '武藏野工廠官網',
           detail: '要在官網預約。每人約 ¥1,000（2024 年的價格），含試飲。2/12 週五有沒有開放還沒確認，訂票時先看開放日曆；沒開放就和 2/8 對調。' },
         { id: 'shinkansen', title: '訂新幹線：2/9 去、2/11 回', due: '2027-01-25', url: 'https://www.jreast-timetable.jp/', urlLabel: 'JR 時刻表',
@@ -196,7 +198,8 @@ const TRIP = {
         rateNote: '1 日圓以 0.215 台幣換算。臺灣銀行 11/2 到 11/6 的現金賣出約 0.210 到 0.213，抓寬一點。',
         groups: [
             { name: '住宿', items: [
-                { name: 'NOHGA HOTEL 上野 4 晚', low: 80000, high: 102400, note: '每晚抓 ¥20,000 到 ¥25,600（NT$4,300 到 5,500）。查到 ¥19,845 起，不是 2 月的房價；換成備案 Resol 每晚約省 ¥5,000。' },
+                { name: 'サンルートステラ上野 2 晚', low: 30000, high: 48000, note: '查不到 2 月房價，先抓每晚 ¥15,000 到 ¥24,000，訂好後改成實際金額。' },
+                { name: 'NOHGA HOTEL 上野 2 晚', low: 40000, high: 51200, note: '每晚抓 ¥20,000 到 ¥25,600（NT$4,300 到 5,500）。查到 ¥19,845 起，不是 2 月的房價；換成備案 Resol 每晚約省 ¥5,000。' },
                 { name: 'エンゼルリゾート湯沢 2 晚', low: 24000, high: 50000, note: '整間公寓出租，各房東價格不同，查不到 2 月房價，先抓每晚 ¥12,000 到 ¥25,000。2/10 是假日前一晚，會比較貴。' },
             ] },
             { name: '交通', items: [
