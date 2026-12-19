@@ -81,10 +81,20 @@ const SPOTS = {
         intro: '東京的公共澡堂，費用便宜，是當地人的日常。行程上的萩の湯離鶯谷站很近，是都內數一數二大的錢湯，有露天浴池和餐廳。進浴池前要先洗淨身體，不能把毛巾放進水裡。',
         credit: { author: 'Kurihaya', license: 'CC0', url: 'https://commons.wikimedia.org/wiki/File:Tatsuno-yu_Sento_Tokyo_2.jpg' },
     },
-    musashino: {
-        name: '三得利武藏野啤酒廠', photo: 'photos/musashino.webp',
-        intro: '三得利位於東京府中的啤酒廠，The Premium Malts 就在這裡釀造。導覽會介紹原料和釀造過程，最後試飲剛做好的啤酒。',
-        credit: { author: 'Fuchu', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Suntory.musashino.beer.brewery.fuchu.tokyo_01.jpg' },
+    tse: {
+        name: '東京證券交易所', photo: 'photos/tse.webp',
+        intro: '日本股市的中心，所在的兜町有日本華爾街之稱。參觀區看得到大玻璃圓筒裡的市場中心，上方的跑馬燈一直轉著即時股價。',
+        credit: { author: 'Kakidai', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:The_Tokyo_Stock_Exchange_-_main_room_2.jpg' },
+    },
+    kabuto: {
+        name: '兜神社', photo: 'photos/kabuto.webp',
+        intro: '證交所旁邊的小神社，被當成證券界的守護神，不少做股票的人會來參拜。神社沒有社務所，御朱印由日枝神社日本橋摂社代發。',
+        credit: { author: 'Indiana jo', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Kabuto_shrine.jpg' },
+    },
+    currency: {
+        name: '貨幣博物館', photo: 'photos/currency.webp',
+        intro: '日本銀行金融研究所的博物館，展示日本從古代錢幣、江戶大判小判到現代鈔票的歷史，免費參觀。',
+        credit: { author: '江戸村のとくぞう', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Currency_Museum-1.jpg' },
     },
     ebisu: {
         name: '惠比壽花園廣場', photo: 'photos/ebisu.webp',
