@@ -13,7 +13,7 @@ const SPOTS = {
     },
     ueno: {
         name: '上野站', photo: 'photos/ueno.webp',
-        intro: '這趟的住宿據點。新幹線、JR 和地鐵都在這裡，京成上野站走路幾分鐘，到成田機場和越後湯澤都不用轉車。飯店還沒訂，先放車站的照片。',
+        intro: '這趟的住宿據點。新幹線、JR 和地鐵都在這裡，京成上野站走路幾分鐘，到成田機場和越後湯澤都不用轉車。',
         credit: { author: 'MaedaAkihiko', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:JRE-Ueno-STA.jpg' },
     },
     ramen: {
