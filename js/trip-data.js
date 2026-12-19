@@ -1,6 +1,6 @@
 // 預設行程資料。改內容後把 seedVersion +1，沒手動編輯過的手機會自動換成新版。
 const TRIP = {
-    seedVersion: 17,
+    seedVersion: 18,
     checkedOn: '2026/11/21',
     start: '2027-02-07',
     end: '2027-02-13',
@@ -34,7 +34,7 @@ const TRIP = {
                 { time: '20:45', category: '交通', name: 'Skyliner 到京成上野', location: '京成上野駅', transit: '約 45 分', task: 'skyliner',
                   notes: '在成田第 2・3 航廈站上車。\n查到的末班資料從 22:30 到 23:00 都有，飛機延誤時先看京成官網。' },
                 { time: '21:45', category: '住宿', spot: '', name: 'サンルートステラ上野入住', location: 'ホテルサンルートステラ上野', task: 'hotel-stellar', url: 'https://maps.app.goo.gl/AuuKvid7t5YXaKa98', urlLabel: 'Google 地圖看照片和評論',
-                  notes: '在 JR 上野站淺草口旁邊，從京成上野站走路約 8 分鐘。\n入住 14:00 起，晚到沒關係，訂房時可以備註預計 22:00 抵達。' },
+                  notes: '在 JR 上野站淺草口旁邊，從京成上野站走路約 8 分鐘。\n入住 14:00 起，出發前先在 Booking.com 跟飯店說預計 22:00 抵達。' },
                 { time: '22:15', category: '飲食', spot: 'ramen', name: '宵夜：上野拉麵或超商', location: '上野 ラーメン', notes: '明天 09:30 才出門，可以睡飽。' },
             ],
         },
@@ -177,8 +177,8 @@ const TRIP = {
           detail: '大人 2 日入場券每張 ¥8,800，從第一天 08:00 用到第二天 17:00，今季票價和去年一樣。官網連到 asoview 可以先買，現場也買得到。' },
         { id: 'iwappara-rental', title: '預約岩原雪具租借', due: '2027-01-31', url: 'https://iwa-ppara.com/rental/', urlLabel: '岩原官網租借',
           detail: '大人全套（雪衣褲、雪板、雪鞋、雪杖）2 天每人 ¥13,000，可以在官網先填申請，現場比較快。2/10 09:30 就要上課，一定要先申請。手套、雪鏡、毛帽不出租，現場買每樣 ¥2,980 起。' },
-        { id: 'hotel-stellar', title: '訂サンルートステラ上野 2/7-9 兩晚', due: '2026-12-15', url: 'https://maps.app.goo.gl/AuuKvid7t5YXaKa98', urlLabel: 'Google 地圖看照片和評論',
-          detail: '日文名「ホテルサンルート“ステラ”上野」，JR 上野站淺草口走路約 2 分鐘，95 間房，近年翻新過。Kayak 8.3 分（約 2,192 則）。入住 14:00、退房 11:00，有行李寄放。2/7 預計 21:45 才到，訂房時備註晚到。' },
+        { id: 'hotel-stellar', title: '訂サンルートステラ上野 2/7-9 兩晚', due: '2026-12-15', done: true, url: 'https://maps.app.goo.gl/AuuKvid7t5YXaKa98', urlLabel: 'Google 地圖看照片和評論',
+          detail: '12/19 已訂好，雙人房禁菸，兩位大人，透過 Booking.com 付款。日文名「ホテルサンルート“ステラ”上野」，JR 上野站淺草口走路約 2 分鐘，95 間房，近年翻新過。Kayak 8.3 分（約 2,192 則）。入住 14:00、退房 11:00，有行李寄放。2/7 預計 21:45 才到，先在 Booking.com 跟飯店說會晚到。' },
         { id: 'hotel-ueno', title: '訂茶庵上野 2/11-13 兩晚', due: '2026-12-15', done: true, url: 'https://www.chaan-hotel.com/jp/about', urlLabel: '茶庵官網看房間和規定',
           detail: '12/19 已訂好，三人房，有私人衛浴，兩位大人。日文名「茶庵上野ホテル」，上野站走路約 4 分鐘。入住 16:00 到 24:00、退房 10:00 前。入住當天 12:00 以後可以先寄放行李，空間有限要先問；退房後不能寄放。' },
         { id: 'musashino', title: '預約三得利武藏野啤酒廠 2/12', due: '2027-01-15', url: 'https://www.suntory.co.jp/factory/musashino/', urlLabel: '武藏野工廠官網',
@@ -201,7 +201,7 @@ const TRIP = {
         rateNote: '1 日圓以 0.215 台幣換算。臺灣銀行 11/2 到 11/6 的現金賣出約 0.210 到 0.213，抓寬一點。',
         groups: [
             { name: '住宿', items: [
-                { name: 'サンルートステラ上野 2 晚', low: 30000, high: 48000, note: '查不到 2 月房價，先抓每晚 ¥15,000 到 ¥24,000，訂好後改成實際金額。' },
+                { name: 'サンルートステラ上野 2 晚', low: 30000, high: 48000, note: '已訂好，但還不知道實際金額，先沿用原本抓的每晚 ¥15,000 到 ¥24,000。' },
                 { name: '茶庵上野 2 晚', low: 40000, high: 51200, note: '已訂好，但還不知道實際金額，先沿用原本抓的每晚 ¥20,000 到 ¥25,600。' },
                 { name: 'エンゼルリゾート湯沢 2 晚', low: 24000, high: 50000, note: '整間公寓出租，各房東價格不同，查不到 2 月房價，先抓每晚 ¥12,000 到 ¥25,000。2/10 是假日前一晚，會比較貴。' },
             ] },
