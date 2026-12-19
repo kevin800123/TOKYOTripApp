@@ -1,6 +1,6 @@
 // 預設行程資料。改內容後把 seedVersion +1，沒手動編輯過的手機會自動換成新版。
 const TRIP = {
-    seedVersion: 16,
+    seedVersion: 17,
     checkedOn: '2026/11/21',
     start: '2027-02-07',
     end: '2027-02-13',
@@ -63,8 +63,8 @@ const TRIP = {
             station: '谷中', kana: 'やなか', roman: 'Yanaka', theme: '下町散步賞梅，傍晚搭新幹線到湯澤',
             place: 'tokyo', stay: 'エンゼルリゾート湯沢',
             items: [
-                { time: '09:30', category: '住宿', spot: '', name: '退房，行李寄放 NOHGA HOTEL', location: 'NOHGA HOTEL UENO TOKYO', url: 'https://nohgahotel.com/ueno/', urlLabel: 'NOHGA 官網看飯店照片',
-                  notes: 'サンルートステラ上野退房後，拖行李走到 NOHGA 約 10 分鐘。大行李寄放到 2/11 入住，滑雪小包傍晚回來拿。\n要先問 NOHGA 能不能在入住前兩天收行李；不行的話用上野站的大型投幣置物櫃。' },
+                { time: '09:30', category: '住宿', spot: '', name: '退房，大行李放上野站置物櫃', location: '上野駅 コインロッカー',
+                  notes: '滑雪小包先寄放在サンルートステラ上野，退房當天免費，每人 1 件，傍晚回來拿。\n大行李放上野站的大型置物櫃到 2/11。查到的期限是 3 天，2/11 剛好第 3 天，以置物櫃上寫的為準。\n兩間飯店都不能代放：ステラ隔夜寄放要有下一次訂房，茶庵只收入住當天 12:00 以後的行李。' },
                 { time: '10:00', category: '交通', name: '上野到日暮里', location: '日暮里駅', transit: '約 5 分', notes: '今天是平日，人比假日少，逛起來比較舒服。' },
                 { time: '10:15', category: '景點', spot: 'yanaka', name: '谷中靈園、夕陽階梯', location: '夕やけだんだん', tags: ['免費'], notes: '從日暮里站走路就到，適合慢慢逛老街和寺廟。' },
                 { time: '11:30', category: '飲食', spot: 'yanaka', name: '午餐：谷中銀座小吃', location: '谷中銀座商店街', notes: '商店街約 60 家店，各家休息日不同。可以邊走邊吃，省一餐的錢。' },
@@ -74,8 +74,8 @@ const TRIP = {
                 { time: '15:15', category: '交通', name: '湯島到鶯谷', location: '鶯谷駅', transit: '約 15 分' },
                 { time: '15:30', category: '體驗', mark: '湯', spot: 'sento', name: '錢湯萩の湯', location: 'ひだまりの泉 萩の湯',
                   notes: '東京的公共澡堂，費用約 ¥550，毛巾要自備或現場租。11:00 到 25:00，每月第 3 個週二公休，2/9 是第 2 個週二，有營業。\n泡一小時就好，接著要搭新幹線。' },
-                { time: '16:45', category: '住宿', spot: '', name: '回 NOHGA HOTEL 拿滑雪小包', location: 'NOHGA HOTEL UENO TOKYO', url: 'https://nohgahotel.com/ueno/', urlLabel: 'NOHGA 官網看飯店照片',
-                  notes: '大行李繼續寄放，2/11 晚上回來再入住。\n手套、雪鏡、毛帽岩原不出租，記得放進包包。' },
+                { time: '16:45', category: '住宿', spot: '', name: '回サンルートステラ上野拿滑雪小包', location: 'ホテルサンルートステラ上野', url: 'https://maps.app.goo.gl/AuuKvid7t5YXaKa98', urlLabel: 'Google 地圖看照片和評論',
+                  notes: '大行李繼續放在上野站置物櫃，2/11 晚上回來再拿。\n手套、雪鏡、毛帽岩原不出租，記得放進包包。' },
                 { time: '17:30', category: '交通', name: '新幹線：上野到越後湯澤', location: '越後湯沢駅', transit: '約 75 分', task: 'shinkansen',
                   notes: '班次訂票時再確認。平日傍晚不擠，買指定席比較安心。' },
                 { time: '18:50', category: '飲食', spot: 'ponshukan', name: '晚餐：越後湯澤站ぽんしゅ館', location: '越後湯沢駅 ぽんしゅ館',
@@ -107,7 +107,7 @@ const TRIP = {
         {
             id: 5, iso: '2027-02-11', date: '2/11', dow: '四',
             station: '岩原', kana: 'いわっぱら', roman: 'Iwappara', theme: '滑雪第二天，自己試試看',
-            place: 'yuzawa', stay: 'NOHGA HOTEL 上野', holiday: '建國紀念日',
+            place: 'yuzawa', stay: '茶庵上野', holiday: '建國紀念日',
             items: [
                 { time: '07:30', category: '飲食', name: '房間早餐', location: 'エンゼルリゾート湯沢 湯沢町土樽', notes: '吃前一晚買好的早餐，房間有微波爐。' },
                 { time: '08:45', category: '住宿', spot: '', name: 'エンゼルリゾート退房，走到雪場', location: '岩原スキー場 リゾートセンター1', url: 'https://maps.app.goo.gl/nQ6EZHaFKgb9Po3U9', urlLabel: 'Google 地圖看照片和評論',
@@ -120,14 +120,15 @@ const TRIP = {
                   notes: '假日回程從リゾートセンター2 發車：15:00、15:20、16:00、16:20、17:00、17:20。' },
                 { time: '16:10', category: '交通', name: '新幹線：越後湯澤回上野', location: '上野駅', transit: '約 75 分', task: 'shinkansen',
                   notes: '假日回東京的車很擠，一定要訂指定席。' },
-                { time: '17:45', category: '住宿', spot: '', name: '回 NOHGA HOTEL，取大行李', location: 'NOHGA HOTEL UENO TOKYO', url: 'https://nohgahotel.com/ueno/', urlLabel: 'NOHGA 官網看飯店照片' },
+                { time: '17:45', category: '住宿', spot: '', name: '拿大行李，茶庵上野入住', location: '茶庵上野 東上野3-12-3', task: 'hotel-ueno', url: 'https://www.chaan-hotel.com/jp/about', urlLabel: '茶庵官網看房間和規定',
+                  notes: '先在上野站置物櫃拿大行李，今天一定要拿走，再走路約 4 分鐘到飯店。\n入住時間 16:00 到 24:00。' },
                 { time: '18:30', category: '飲食', spot: 'yakiniku', name: '晚餐：上野燒肉或居酒屋', location: '上野 焼肉', notes: '明天 09:00 出門去啤酒廠，吃完早點休息。' },
             ],
         },
         {
             id: 6, iso: '2027-02-12', date: '2/12', dow: '五',
             station: '武藏野', kana: 'むさしの', roman: 'Musashino', theme: '啤酒廠、牛舌、御朱印，下午池袋購物',
-            place: 'tokyo', stay: 'NOHGA HOTEL 上野',
+            place: 'tokyo', stay: '茶庵上野',
             items: [
                 { time: '09:00', category: '交通', name: '上野到分倍河原', location: '分倍河原駅', transit: '約 1 小時', notes: '山手線到新宿，轉京王線。分倍河原站有免費接駁車到工廠，班次看官網。' },
                 { time: '10:30', category: '體驗', mark: '酒', spot: 'musashino', name: '三得利武藏野啤酒廠導覽', location: 'サントリー天然水のビール工場 東京・武蔵野', task: 'musashino', tags: ['需預約'],
@@ -143,8 +144,8 @@ const TRIP = {
                 { time: '17:30', category: '購物', spot: 'ikebukuro', name: '百貨公司地下街買伴手禮', location: '西武池袋本店', tags: ['購物'],
                   notes: '池袋站東邊是西武、西邊是東武，地下樓層有和菓子、甜點和便當，可以買明天帶回台灣的伴手禮。\n老婆想吃的蔬菜造型麵包曾在東武池袋快閃，出發前看官網有沒有排到這幾天。' },
                 { time: '18:30', category: '飲食', spot: 'ramen', name: '晚餐：池袋拉麵', location: '池袋 ラーメン', notes: '池袋東口一帶拉麵店很多，挑排隊不長的就好。' },
-                { time: '19:45', category: '交通', name: '回 NOHGA HOTEL', location: 'NOHGA HOTEL UENO TOKYO', transit: '約 20 分', url: 'https://nohgahotel.com/ueno/', urlLabel: 'NOHGA 官網看飯店照片',
-                  notes: '山手線池袋到上野約 17 分鐘。明天 09:30 退房，今晚先把買的東西打包好。' },
+                { time: '19:45', category: '交通', name: '回茶庵上野', location: '茶庵上野 東上野3-12-3', transit: '約 20 分', url: 'https://www.chaan-hotel.com/jp/about', urlLabel: '茶庵官網看房間和規定',
+                  notes: '山手線池袋到上野約 17 分鐘。明天 09:00 退房，今晚先把買的東西打包好。' },
             ],
         },
         {
@@ -152,11 +153,13 @@ const TRIP = {
             station: '合羽橋', kana: 'かっぱばし', roman: 'Kappabashi', theme: '合羽橋買筷子，下午飛回台灣',
             place: 'tokyo', stay: '回台灣',
             items: [
-                { time: '09:30', category: '交通', name: '退房後走到合羽橋道具街', location: 'かっぱ橋道具街', transit: '約 20 分', notes: '先退房寄放行李再出門，也可以搭銀座線到田原町站。' },
+                { time: '09:00', category: '住宿', spot: '', name: '退房，行李放京成上野站置物櫃', location: '京成上野駅',
+                  notes: '茶庵 10:00 前要退房，退房後不幫忙寄放行李。放在京成上野站，中午直接搭 Skyliner；滿了就改放 JR 上野站。\n不想搬行李的話可以延後退房，每小時 ¥1,500，最晚到 12:00，要在 2/12 16:00 前跟飯店說。' },
+                { time: '09:30', category: '交通', name: '上野到合羽橋道具街', location: 'かっぱ橋道具街', transit: '約 20 分', notes: '搭銀座線到田原町站，再走路過去。' },
                 { time: '10:00', category: '購物', spot: 'kappabashi', name: '飯田屋：買防滑筷子', location: '飯田屋 台東区西浅草2-21-6', tags: ['老婆指定'],
                   notes: '合羽橋道具街上的老牌料理道具店，查到的營業時間是 10:00 到 18:00，年中無休。\n影片裡的防滑筷子有申請專利，滑的食物也夾得起來，長度和花色很多，適合當伴手禮。' },
                 { time: '11:00', category: '購物', spot: 'ameyoko', name: '阿美橫町補貨', location: 'アメヤ横丁', notes: '從合羽橋走路約 20 分鐘。肉乾、含肉零食不要買，帶不回台灣。' },
-                { time: '12:00', category: '住宿', spot: '', name: 'NOHGA HOTEL 退房，拿行李', location: 'NOHGA HOTEL UENO TOKYO', url: 'https://nohgahotel.com/ueno/', urlLabel: 'NOHGA 官網看飯店照片', notes: '早上出門前先退房寄放行李，比較不用趕。' },
+                { time: '12:00', category: '交通', name: '回京成上野站拿行李', location: '京成上野駅', notes: '從阿美橫町走路約 5 分鐘。' },
                 { time: '12:30', category: '交通', name: 'Skyliner 到成田第 1 航廈', location: '成田国際空港 第1ターミナル', transit: '約 45 分', task: 'skyliner', notes: '坐到終點站「成田機場」。樂桃在第 1 航廈北翼。' },
                 { time: '14:00', category: '交通', spot: 'narita_t1', name: '樂桃報到、託運', location: '成田国際空港 第1ターミナル 北ウイング', tags: ['樂桃'],
                   notes: '櫃台截止時間以樂桃訂位資訊為準。\n手提含免稅品合計約 7 公斤、行動電源隨身帶。' },
@@ -176,8 +179,8 @@ const TRIP = {
           detail: '大人全套（雪衣褲、雪板、雪鞋、雪杖）2 天每人 ¥13,000，可以在官網先填申請，現場比較快。2/10 09:30 就要上課，一定要先申請。手套、雪鏡、毛帽不出租，現場買每樣 ¥2,980 起。' },
         { id: 'hotel-stellar', title: '訂サンルートステラ上野 2/7-9 兩晚', due: '2026-12-15', url: 'https://maps.app.goo.gl/AuuKvid7t5YXaKa98', urlLabel: 'Google 地圖看照片和評論',
           detail: '日文名「ホテルサンルート“ステラ”上野」，JR 上野站淺草口走路約 2 分鐘，95 間房，近年翻新過。Kayak 8.3 分（約 2,192 則）。入住 14:00、退房 11:00，有行李寄放。2/7 預計 21:45 才到，訂房時備註晚到。' },
-        { id: 'hotel-ueno', title: '訂 NOHGA HOTEL 上野 2/11-13', due: '2026-12-15', url: 'https://nohgahotel.com/ueno/', urlLabel: 'NOHGA 官網看飯店照片',
-          detail: 'Google 約 4.5 星，設計旅館，和在地工藝職人合作。查到兩人一晚 ¥19,845 起。訂的時候先問大行李能不能從 2/9 寄放到 2/11 入住。備案：Hotel Resol 上野（Google 約 4.4，兩人約 ¥15,000 起）。' },
+        { id: 'hotel-ueno', title: '訂茶庵上野 2/11-13 兩晚', due: '2026-12-15', done: true, url: 'https://www.chaan-hotel.com/jp/about', urlLabel: '茶庵官網看房間和規定',
+          detail: '12/19 已訂好，三人房，有私人衛浴，兩位大人。日文名「茶庵上野ホテル」，上野站走路約 4 分鐘。入住 16:00 到 24:00、退房 10:00 前。入住當天 12:00 以後可以先寄放行李，空間有限要先問；退房後不能寄放。' },
         { id: 'musashino', title: '預約三得利武藏野啤酒廠 2/12', due: '2027-01-15', url: 'https://www.suntory.co.jp/factory/musashino/', urlLabel: '武藏野工廠官網',
           detail: '要在官網預約。每人約 ¥1,000（2024 年的價格），含試飲。2/12 週五有沒有開放還沒確認，訂票時先看開放日曆；沒開放就和 2/8 對調。' },
         { id: 'shinkansen', title: '訂新幹線：2/9 去、2/11 回', due: '2027-01-25', url: 'https://www.jreast-timetable.jp/', urlLabel: 'JR 時刻表',
@@ -199,13 +202,14 @@ const TRIP = {
         groups: [
             { name: '住宿', items: [
                 { name: 'サンルートステラ上野 2 晚', low: 30000, high: 48000, note: '查不到 2 月房價，先抓每晚 ¥15,000 到 ¥24,000，訂好後改成實際金額。' },
-                { name: 'NOHGA HOTEL 上野 2 晚', low: 40000, high: 51200, note: '每晚抓 ¥20,000 到 ¥25,600（NT$4,300 到 5,500）。查到 ¥19,845 起，不是 2 月的房價；換成備案 Resol 每晚約省 ¥5,000。' },
+                { name: '茶庵上野 2 晚', low: 40000, high: 51200, note: '已訂好，但還不知道實際金額，先沿用原本抓的每晚 ¥20,000 到 ¥25,600。' },
                 { name: 'エンゼルリゾート湯沢 2 晚', low: 24000, high: 50000, note: '整間公寓出租，各房東價格不同，查不到 2 月房價，先抓每晚 ¥12,000 到 ¥25,000。2/10 是假日前一晚，會比較貴。' },
             ] },
             { name: '交通', items: [
                 { name: 'Skyliner 來回', low: 9000, high: 10400, checked: true, note: '官網票來回每人約 ¥4,500，現場買會貴一點。' },
                 { name: '新幹線：上野到越後湯澤來回', low: 28000, high: 30000, note: '單程每人約 ¥7,000，由 2023 年的票價推算，2026 年 3 月有調價。' },
                 { name: '東京市內 Suica', low: 8000, high: 12000, note: '含 2/12 到分倍河原來回，每人每天抓 ¥600 到 ¥900。岩原接駁車免費。' },
+                { name: '上野站大型置物櫃 2 個', low: 5600, high: 8800, note: '2/9 到 2/11 算 3 天，加上 2/13 一天，每個每天抓 ¥700 到 ¥1,100。' },
                 { name: '湯澤計程車', low: 6000, high: 9000, note: '2/9 從越後湯澤站到住處，加上 2/10 晚餐來回，單程約 10 分鐘。' },
             ] },
             { name: '滑雪', items: [
