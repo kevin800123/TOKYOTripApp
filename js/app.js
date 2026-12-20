@@ -139,10 +139,10 @@
             </div>`;
     }
 
-    // 即時影像：有圖片網址的直接顯示，其他是連到來源網站。
+    // 即時影像：當天景點附近的排前面，再接整區共用的。有圖片網址的直接顯示，其他是連到來源網站。
     function camsHtml(day) {
-        const cams = TRIP.places[day.place].cams || [];
-        if (!cams.length) return '';
+        const ids = new Set([...day.items.map((i) => SPOTS[i.spot]?.cam), ...TRIP.places[day.place].cams]);
+        const cams = [...ids].filter(Boolean).map((id) => TRIP.cams[id]);
         const images = cams.filter((c) => c.image);
         const links = cams.filter((c) => !c.image);
         const index = Math.min(state.cam, Math.max(images.length - 1, 0));
@@ -426,6 +426,7 @@
         const map = mapLinks(origin, placeOf(item));
         const ownLink = item.url && item.url !== task?.url;
         const spot = SPOTS[item.spot];
+        const cam = TRIP.cams[spot?.cam];
         sheetBody.innerHTML = `
             ${spot ? `
                 <figure class="sheet-photo">
@@ -447,6 +448,8 @@
             <p class="sheet-route">${map.route ? `路線：${esc(origin)} → ${esc(placeOf(item))}` : `位置：${esc(placeOf(item))}`}</p>
             <a class="btn solid" href="${esc(map.url)}" target="_blank" rel="noopener">${map.route ? '在 Google Maps 開啟這段路線' : '在 Google Maps 開啟'}</a>
             ${ownLink ? `<a class="btn" href="${esc(item.url)}" target="_blank" rel="noopener">${esc(openLabel(item.urlLabel))}</a>` : ''}
+            ${cam ? `<a class="btn" href="${esc(cam.url)}" target="_blank" rel="noopener">附近即時影像：${esc(cam.label)}</a>
+            <p class="cam-caption">來源：${esc(cam.source)}</p>` : ''}
             ${spot ? `<p class="sheet-intro">${esc(spot.intro)}</p>` : ''}
             ${item.notes ? `<p class="sheet-notes">${esc(item.notes)}</p>` : ''}
             ${task ? `

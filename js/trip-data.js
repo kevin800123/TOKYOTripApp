@@ -5,22 +5,37 @@ const TRIP = {
     start: '2027-02-07',
     end: '2027-02-13',
 
+    // 即時影像。景點在 spots.js 用 cam 指過來，places.cams 是整區共用的。
+    // YouTube 盡量用頻道的 /live 網址，重開直播也不會失效；同頻道有好幾支直播的才用單支影片網址。
+    cams: {
+        narita: { label: '成田機場跑道', url: 'https://www.youtube.com/watch?v=OuCbntsMsWY', source: '朝日新聞 YouTube 直播' },
+        ueno: { label: '上野不忍池', url: 'https://weathernews.jp/onebox/livecam/kanto/tokyo/410000685/', source: 'ウェザーニュース，10 分鐘更新一次' },
+        shimokita: { label: '下北澤附近天空', url: 'https://weathernews.jp/onebox/livecam/kanto/tokyo/7CDDE908E45F/', source: 'ウェザーニュース，世田谷區代田，拍的是天空，看天氣用' },
+        ebisu: { label: '惠比壽站前', url: 'https://www.youtube.com/@wagantv2485/live', source: 'WAGAN.TV YouTube 直播' },
+        nippori: { label: '日暮里鐵道', url: 'https://www.youtube.com/@rail-airport-live/live', source: '鉄道ファンの待合室 YouTube 直播，離谷中銀座約 10 分鐘' },
+        marunouchi: { label: '東京車站丸之內口', url: 'https://www.youtube.com/@%E5%A4%A7%E4%B8%B8%E6%9C%89%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A%E5%8D%94%E8%AD%B0%E4%BC%9A-b5v/live', source: '大丸有協議会 YouTube 直播，離兜町和日本橋約 1 公里' },
+        shinjuku: { label: '新宿西口大ガード', url: 'https://www.youtube.com/@livetokyoshinjukulivech5482/live', source: 'Tokyo Shinjuku Live Ch YouTube 直播' },
+        baba: { label: '高田馬場神田川', url: 'https://www.youtube.com/watch?v=TXVz-KmPgzI', source: 'ちんあなご YouTube 直播，離法輪寺約 1 公里' },
+        ikebukuro: { label: '池袋陽光 60 通', url: 'https://www.youtube.com/@%E3%82%B5%E3%83%B3%E3%82%B7%E3%83%A3%E3%82%A4%E3%83%B360%E9%80%9A%E3%82%8A%E3%83%A9%E3%82%A4%E3%83%96%E3%82%AB%E3%83%A1%E3%83%A9/live', source: 'サンシャイン60通りライブカメラ YouTube 直播' },
+        asakusa: { label: '淺草寺寶藏門', url: 'https://www.youtube.com/@asakusanakaya/live', source: '浅草中屋 YouTube 直播，離合羽橋約 10 分鐘' },
+        gala: { label: '附近的 GALA 雪道', image: 'https://gala.co.jp/camera/cam2.jpg', url: 'https://gala.co.jp/winter/', source: 'GALA 湯澤官方，離岩原約 5 公里，看下雪狀況用' },
+        nakazato: { label: '越後中里', url: 'https://www.youtube.com/@angelgrandia11/live', source: 'エンゼルグランディア越後中里官方 YouTube 直播，在岩原隔壁的雪場' },
+        yuzawa: { label: '越後湯澤站西口', url: 'https://www.nct9.co.jp/comch/livecamera', source: 'NCT，頁面裡點「湯沢町」的越後湯沢駅西口' },
+    },
+
     // climate：Open-Meteo 歷史資料 2016 到 2025 年 2/7 到 2/13 的平均（氣象模型重建值）。
     // wet 是有下雨或下雪（1 mm 以上）的天數比例，snowy 是有降雪的天數比例，depth 是平均積雪（公分）。
     places: {
         tokyo: { label: '東京上野', lat: 35.71, lon: 139.77,
                  climate: { max: 9.7, min: -0.1, wet: 20, snowy: 11 },
-                 cams: [{ label: '上野（不忍池旁）', url: 'https://weathernews.jp/onebox/livecam/kanto/tokyo/410000685/', source: 'ウェザーニュース' }] },
+                 cams: ['ueno'] },
         narita: { label: '成田機場', lat: 35.77, lon: 140.39,
                   climate: { max: 9.6, min: 0.5, wet: 24, snowy: 7 },
-                  cams: [{ label: '上野（不忍池旁）', url: 'https://weathernews.jp/onebox/livecam/kanto/tokyo/410000685/', source: 'ウェザーニュース' }] },
-        // 岩原沒有公開的攝影機，用同一個町的 GALA 雪道和越後湯澤站看下雪狀況。
+                  cams: ['ueno'] },
+        // 岩原沒有公開的攝影機，用同一個町的 GALA 雪道、越後中里和越後湯澤站看下雪狀況。
         yuzawa: { label: '越後湯澤', lat: 36.93, lon: 138.81,
                   climate: { max: 2.6, min: -4.5, wet: 83, snowy: 77, depth: 134 },
-                  cams: [
-                      { label: '附近的 GALA 雪道', image: 'https://gala.co.jp/camera/cam2.jpg', url: 'https://gala.co.jp/winter/', source: 'GALA 湯澤官方，離岩原約 5 公里，看下雪狀況用' },
-                      { label: '越後湯澤站西口', url: 'https://www.nct9.co.jp/comch/livecamera', source: 'NCT，頁面裡點「湯沢町」的越後湯沢駅西口', },
-                  ] },
+                  cams: ['gala', 'nakazato', 'yuzawa'] },
     },
 
     days: [
